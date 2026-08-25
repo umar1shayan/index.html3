@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love! ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #141414;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        /* 1. Profile Selection Screen */
+        #profile-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #141414;
+        }
+        #profile-screen h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+        .profile-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .profile-card:hover {
+            transform: scale(1.05);
+        }
+        .profile-avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            object-fit: cover;
+            background: #e50914;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+        }
+        .profile-card:hover .profile-avatar {
+            border-color: #fff;
+        }
+        .profile-name {
+            margin-top: 15px;
+            color: #808080;
+            font-size: 1.2rem;
+        }
+        .profile-card:hover .profile-name {
+            color: #fff;
+        }
+
+        /* 2. Main Netflix Dashboard */
+        #dashboard {
+            display: none;
+            padding: 20px 40px;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0 30px 0;
+        }
+        .logo {
+            color: #E50914;
+            font-size: 2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .banner {
+            height: 350px;
+            background: linear-gradient(to top, #141414, transparent), url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1200&q=80') center/cover;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        .banner h2 { font-size: 3rem; margin-bottom: 10px; }
+        .banner p { font-size: 1.1rem; max-width: 600px; color: #e5e5e5; }
+
+        /* Movie Rows */
+        .category-title {
+            font-size: 1.4rem;
+            margin: 20px 0 10px 0;
+            color: #e5e5e5;
+        }
+        .movie-row {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding: 10px 0;
+            scroll-behavior: smooth;
+        }
+        .movie-row::-webkit-scrollbar { display: none; }
+        
+        .movie-card {
+            flex: 0 0 200px;
+            height: 120px;
+            background-color: #2f2f2f;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.3s, border 0.3s;
+            position: relative;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+        .movie-card:hover {
+            transform: scale(1.08);
+            border: 2px solid #fff;
+            z-index: 10;
+        }
+        .movie-title-overlay {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.7);
+            padding: 8px;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        /* 3. Modal Video/Memory Player */
+        #player-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .modal-content {
+            width: 80%;
+            max-width: 800px;
+            background: #181818;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        .close-btn {
+            position: absolute;
+            top: 15px; right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #fff;
+        }
+        .media-container {
+            width: 100%;
+            height: 400px;
+            margin-top: 15px;
+            background: #000;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .media-container iframe, .media-container img, .media-container video {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Element for Background Music -->
+    <audio id="bg-music" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+    <!-- 1. Who's Watching Screen -->
+    <div id="profile-screen">
+        <h1>Who's watching?</h1>
+        <div class="profile-card" onclick="startExperience()">
+            <div class="profile-avatar">👑</div>
+            <!-- APNI GIRLFRIEND KA NAAM YAHAN LIKHEIN -->
+            <div class="profile-name">Birthday Girl ❤️</div>
+        </div>
+    </div>
+
+    <!-- 2. Main Dashboard -->
+    <div id="dashboard">
+        <header>
+            <div class="logo">LOVEFLIX</div>
+        </header>
+
+        <div class="banner">
+            <h2>Happy Birthday, My Love! 🎉</h2>
+            <p>Today is all about celebrating you. Welcome to your personalized show of our journey together.</p>
+        </div>
+
+        <!-- Row 1: Top Picks -->
+        <div class="category-title">Top Picks for You ❤️</div>
+        <div class="movie-row">
+            <div class="movie-card" style="background-image: url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=400&q=80');" onclick="openPlayer('Our First Date', 'img', 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80', 'Remember this day? It was the start of something magical!')">
+                <div class="movie-title-overlay">Our First Date</div>
+            </div>
+            <div class="movie-card" style="background-image: url('https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=400&q=80');" onclick="openPlayer('Your Favorite Smile', 'img', 'https://images.unsplash.com/photo-1494774157365-9e04c6720e47?auto=format&fit=crop&w=800&q=80', 'You light up my world every single day!')">
+                <div class="movie-title-overlay">Your Cute Smile</div>
+            </div>
+            <div class="movie-card" style="background-image: url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=400&q=80');" onclick="openPlayer('Best Memories', 'img', 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80', 'Every moment spent with you is my favorite.')">
+                <div class="movie-title-overlay">Unforgettable Trips</div>
+            </div>
+        </div>
+
+        <!-- Row 2: Special Videos -->
+        <div class="category-title">Blockbuster Moments 🎬</div>
+        <div class="movie-row">
+            <div class="movie-card" style="background-image: url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=400&q=80');" onclick="openPlayer('A Special Video Message', 'video', 'https://www.w3schools.com/html/mov_bbb.mp4', 'A small video message recorded just for you!')">
+                <div class="movie-title-overlay">Special Video 🎥</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Fullscreen Player Modal -->
+    <div id="player-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closePlayer()">&times;</span>
+            <h2 id="modal-title">Title</h2>
+            <div class="media-container" id="media-container"></div>
+            <p id="modal-desc" style="margin-top: 15px; color: #bbb;"></p>
+        </div>
+    </div>
+
+    <script>
+        // Start Experience & Play Music
+        function startExperience() {
+            document.getElementById('profile-screen').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            
+            // Play Background Music
+            const music = document.getElementById('bg-music');
+            music.play().catch(e => console.log("Audio play blocked by browser. User interaction needed."));
+        }
+
+        // Open Video/Image Popup
+        function openPlayer(title, type, src, desc) {
+            const modal = document.getElementById('player-modal');
+            const container = document.getElementById('media-container');
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-desc').innerText = desc;
+
+            if(type === 'video') {
+                container.innerHTML = `<video src="" controls autoplay></video>`;
+            } else if(type === 'img') {
+                container.innerHTML = `<img src="" alt="Memory">`;
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        // Close Popup
+        function closePlayer() {
+            const modal = document.getElementById('player-modal');
+            document.getElementById('media-container').innerHTML = '';
+            modal.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
